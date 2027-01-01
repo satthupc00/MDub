@@ -1,5 +1,5 @@
 'use strict';
-// MDub service worker: cầu nối giữa trang YouTube và app MDub chạy trên máy (127.0.0.1).
+// M Dub service worker: cầu nối giữa trang YouTube và app M Dub chạy trên máy (127.0.0.1).
 
 const PORTS = [47821, 47822, 47823, 47824, 47825];
 let pair = null;

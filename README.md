@@ -25,7 +25,7 @@ Created by Mondiro.
 - Chuyển chữ Việt sang phát âm: port JavaScript của `vig2p` (`src/main/g2p/`), dùng bảng tra sinh từ vig2p + sea-g2p (Apache-2.0) bằng `scripts/gen_lexicon.py`. Kết quả khớp bản Python (xem `tests/g2p.test.js`).
 - Dịch: Claude API, dịch theo ngữ cảnh từng đoạn 60 câu, giữ thuật ngữ, giới hạn số tiếng theo thời lượng câu gốc. Câu đọc vẫn dài hơn khoảng trống thì Kokoro đọc nhanh hơn (tối đa 1,35×).
 - Cache: `%APPDATA%\MDub\cache\<videoId>\` (bản dịch + file giọng đọc).
-- Phát hành: tăng `version` trong `package.json` + cập nhật `whatsnew.json` → GitHub Actions tự build và tạo Release.
+- Phát hành: tăng `version` trong `package.json` + cập nhật `release-notes.json` → GitHub Actions tự build và tạo Release.
 
 ## Phát triển
 ```bash

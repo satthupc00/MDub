@@ -1,6 +1,8 @@
 'use strict';
 
 const { app, BrowserWindow, Tray, Menu, ipcMain, shell, safeStorage, nativeImage, net, screen, clipboard } = require('electron');
+// Giữ thư mục dữ liệu từ trước khi đổi tên app, để không mất cài đặt và dữ liệu cũ (KEEP-OLD)
+app.setPath('userData', require('path').join(app.getPath('appData'), 'MDub')); // KEEP-OLD
 const path = require('path');
 const fs = require('fs');
 
@@ -14,7 +16,7 @@ const { createServer } = require('./server');
 const { syncExtension } = require('./extension-sync');
 const { Updater } = require('./updater');
 
-const APP_TITLE = 'MDub';
+const APP_TITLE = 'M Dub';
 const ICON = path.join(__dirname, '..', '..', 'build', 'icon.png');
 
 // Cho phép chạy thử với thư mục dữ liệu riêng (dùng khi test)
@@ -36,8 +38,6 @@ function log(msg) {
 }
 
 function send(ch, data) { if (win && !win.isDestroyed()) win.webContents.send(ch, data); }
-
-const WHATSNEW = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'whatsnew.json'), 'utf8')); } catch { return null; } })();
 
 function createWindow(show = true) {
   const s = settings.get();
@@ -79,9 +79,9 @@ function showWindow() {
 function createTray() {
   const img = nativeImage.createFromPath(ICON).resize({ width: 16, height: 16 });
   tray = new Tray(img);
-  tray.setToolTip('MDub — thuyết minh YouTube');
+  tray.setToolTip('M Dub — thuyết minh YouTube');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Mở MDub', click: showWindow },
+    { label: 'Mở M Dub', click: showWindow },
     { label: 'Kiểm tra cập nhật', click: () => { showWindow(); updater.check(); } },
     { type: 'separator' },
     { label: 'Thoát', click: () => { quitting = true; app.quit(); } },
@@ -101,7 +101,6 @@ function appState() {
     update: updater.state,
     extension: { dir: extInfo.dir, version: extInfo.version, port: server.port, lastSeen: extLastSeen },
     cacheSize: jobs.totalSize(),
-    whatsnew: WHATSNEW,
     jobs: jobs.activeJobs(),
   };
 }
@@ -141,7 +140,7 @@ function setupIpc() {
   ipcMain.handle('voice:preview', async (_e, { voice, text }) => {
     if (!store.isReady()) throw new Error('Chưa tải model giọng đọc');
     const s = settings.get();
-    const r = await tts.synth({ text: text || 'Xin chào, mình là giọng đọc thuyết minh của MDub.', voice, speed: s.speed || 1 });
+    const r = await tts.synth({ text: text || 'Xin chào, mình là giọng đọc thuyết minh của M Dub.', voice, speed: s.speed || 1 });
     return r.wav;
   });
   ipcMain.handle('job:detail', (_e, id) => jobs.detail(id));
@@ -189,7 +188,7 @@ async function startServer() {
       };
     },
     open: (b) => {
-      if (!store.isReady()) return { state: 'error', error: 'Chưa tải giọng đọc. Mở app MDub để tải (1 lần).' };
+      if (!store.isReady()) return { state: 'error', error: 'Chưa tải giọng đọc. Mở app M Dub để tải (1 lần).' };
       return jobs.open(b);
     },
     job: (id) => jobs.status(id),
@@ -239,8 +238,6 @@ app.whenReady().then(async () => {
   const hidden = process.argv.includes('--hidden');
   createWindow(!hidden);
   if (store.isReady()) tts.start().then(() => send('state', appState())).catch((e) => log('Lỗi khởi động Kokoro: ' + e.message));
-  setTimeout(() => updater.check(), 4000);
-  setInterval(() => updater.check(), 6 * 3600 * 1000);
 });
 
 function applyAutoStart() {

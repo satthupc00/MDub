@@ -1,5 +1,5 @@
 'use strict';
-// MDub trên YouTube, Netflix và các trang người dùng đã bật:
+// M Dub trên YouTube, Netflix và các trang người dùng đã bật:
 // nút VI, bảng điều khiển, phát giọng thuyết minh khớp thời gian video.
 (() => {
   if (window.__mdubContent) return;
@@ -174,7 +174,7 @@
     if (!v) return false;
     if (!ui.layer) {
       ui.layer = h('div', { class: 'mdub-layer' });
-      ui.btn = h('button', { class: 'mdub-fab', title: 'MDub thuyết minh (Alt+M bật/tắt)', 'aria-label': 'MDub thuyết minh', onclick: (e) => { e.stopPropagation(); e.preventDefault(); togglePanel(); } },
+      ui.btn = h('button', { class: 'mdub-fab', title: 'M Dub thuyết minh (Alt+M bật/tắt)', 'aria-label': 'M Dub thuyết minh', onclick: (e) => { e.stopPropagation(); e.preventDefault(); togglePanel(); } },
         [icon(ICON_SPEAKER, { w: 2.4 }), document.createTextNode('VI'), h('i', { class: 'mdub-dot' })]);
       ui.sub = h('div', { class: 'mdub-sub' });
       ui.pill = h('div', { class: 'mdub-pill' }, [h('i'), h('span')]);
@@ -216,7 +216,7 @@
     const controls = player && player.querySelector('.ytp-right-controls');
     if (!player || !controls) return false;
     if (!ui.btn || !controls.contains(ui.btn)) {
-      ui.btn = h('button', { class: 'ytp-button mdub-btn', title: 'MDub thuyết minh (Alt+M bật/tắt)', 'aria-label': 'MDub thuyết minh', onclick: (e) => { e.stopPropagation(); togglePanel(); } },
+      ui.btn = h('button', { class: 'ytp-button mdub-btn', title: 'M Dub thuyết minh (Alt+M bật/tắt)', 'aria-label': 'M Dub thuyết minh', onclick: (e) => { e.stopPropagation(); togglePanel(); } },
         [h('span', {}, [icon(ICON_SPEAKER, { w: 2.4 }), document.createTextNode('VI'), h('i', { class: 'mdub-dot' })])]);
       controls.prepend(ui.btn);
     }
@@ -228,7 +228,7 @@
   }
 
   function buildPanel() {
-    const panel = h('div', { class: 'mdub-panel', role: 'dialog', 'aria-label': 'MDub', onclick: (e) => e.stopPropagation(), onkeydown: (e) => e.stopPropagation() });
+    const panel = h('div', { class: 'mdub-panel', role: 'dialog', 'aria-label': 'M Dub', onclick: (e) => e.stopPropagation(), onkeydown: (e) => e.stopPropagation() });
     ui.enable = h('input', { type: 'checkbox', class: 'mdub-sw', title: 'Bật/tắt thuyết minh (Alt+M)', 'aria-label': 'Bật/tắt thuyết minh', onchange: () => setEnabled(ui.enable.checked) });
     ui.latest = h('span', { class: 'mdub-latest', text: 'latest' });
     ui.upd = h('button', { class: 'mdub-ib', title: 'Kiểm tra cập nhật', 'aria-label': 'Kiểm tra cập nhật', onclick: checkUpdate }, [icon(ICON_REFRESH)]);
@@ -310,13 +310,13 @@
     ui.stAction.style.display = 'none';
     ui.stAction.replaceChildren();
     if (!st.connected) {
-      title = 'Chưa kết nối app MDub'; info = 'Mở app MDub trên máy tính (biểu tượng ở khay hệ thống cạnh đồng hồ Windows).'; rightCls = 'mdub-err';
+      title = 'Chưa kết nối app M Dub'; info = 'Mở app M Dub trên máy tính (biểu tượng ở khay hệ thống cạnh đồng hồ Windows).'; rightCls = 'mdub-err';
     } else if (!enabled) {
       title = 'Thuyết minh đang tắt'; info = 'Bật công tắc ở trên hoặc nhấn Alt+M.';
     } else if (st.error) {
       title = 'Không thuyết minh được'; info = st.error; rightCls = 'mdub-err';
       ui.stAction.style.display = 'flex';
-      ui.stAction.append(h('button', { class: 'mdub-btn2', text: 'Thử lại', onclick: () => startVideo(true) }), h('button', { class: 'mdub-btn2', text: 'Mở app MDub', onclick: () => send({ type: 'showApp' }) }));
+      ui.stAction.append(h('button', { class: 'mdub-btn2', text: 'Thử lại', onclick: () => startVideo(true) }), h('button', { class: 'mdub-btn2', text: 'Mở app M Dub', onclick: () => send({ type: 'showApp' }) }));
     } else if (st.noSubs) {
       title = SITE === 'netflix' ? 'Chưa bắt được phụ đề' : 'Video không có phụ đề'; info = st.noSubs; rightCls = 'mdub-err';
       if (SITE === 'netflix') {
@@ -353,14 +353,14 @@
     const u = st.appStatus && st.appStatus.update;
     ui.latest.classList.toggle('show', !!(u && u.status === 'latest'));
     ui.upd.classList.toggle('latest', !!(u && u.status === 'latest'));
-    ui.upd.title = u && u.status === 'latest' ? 'Kiểm tra cập nhật · Đã là bản mới nhất' : u && u.status === 'available' ? `Kiểm tra cập nhật · Có bản mới v${u.latest} (mở app MDub để cài)` : 'Kiểm tra cập nhật';
+    ui.upd.title = u && u.status === 'latest' ? 'Kiểm tra cập nhật · Đã là bản mới nhất' : u && u.status === 'available' ? `Kiểm tra cập nhật · Có bản mới v${u.latest} (mở app M Dub để cài)` : 'Kiểm tra cập nhật';
   }
 
   // Thông tin chẩn đoán (không có dữ liệu cá nhân): giúp sửa lỗi bắt phụ đề
   async function copyDiag(e) {
     const d = await hook('diag');
     const info = { mdub: chrome.runtime.getManifest().version, site: SITE, ...(d || { hook: false }) };
-    const text = 'MDub chẩn đoán Netflix:\n' + JSON.stringify(info, null, 1);
+    const text = 'M Dub chẩn đoán Netflix:\n' + JSON.stringify(info, null, 1);
     try { await navigator.clipboard.writeText(text); } catch {
       const ta = h('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
     }
@@ -372,7 +372,7 @@
     ui.upd.classList.add('checking');
     const r = await send({ type: 'checkUpdate' });
     ui.upd.classList.remove('checking');
-    if (r.ok) { st.appStatus = { ...(st.appStatus || {}), update: r.data }; renderAll(); pill(r.data.status === 'latest' ? 'MDub đã là bản mới nhất' : r.data.status === 'available' ? `Có bản mới v${r.data.latest} — mở app MDub để cài` : 'Không kiểm tra được bản cập nhật', r.data.status !== 'latest'); }
+    if (r.ok) { st.appStatus = { ...(st.appStatus || {}), update: r.data }; renderAll(); pill(r.data.status === 'latest' ? 'M Dub đã là bản mới nhất' : r.data.status === 'available' ? `Có bản mới v${r.data.latest} — mở app M Dub để cài` : 'Không kiểm tra được bản cập nhật', r.data.status !== 'latest'); }
   }
 
   async function saveSetting(patch) {
@@ -449,12 +449,12 @@
     if (!force && st.pageKey === key && (st.job || st.waiting)) return;
     const session = ++st.session;
     if (st.pageKey !== key) { st.buffers.clear(); st.fetching.clear(); stopPlaying(); st.cues = []; st.job = null; st.src = null; }
-    st.pageKey = key; st.error = null; st.noSubs = null; st.infoSub = ''; st.info = 'Đang kết nối app MDub…'; st.waiting = true;
+    st.pageKey = key; st.error = null; st.noSubs = null; st.infoSub = ''; st.info = 'Đang kết nối app M Dub…'; st.waiting = true;
     clearTimeout(st.pollT);
     renderAll();
     const sr = await refreshStatus();
     if (session !== st.session) return;
-    if (!sr.ok) { st.waiting = false; pill('MDub: chưa kết nối app trên máy', true); return; }
+    if (!sr.ok) { st.waiting = false; pill('M Dub: chưa kết nối app trên máy', true); return; }
     if (st.settings && st.settings.enabled === false) { st.waiting = false; return; }
     st.info = 'Đang tìm phụ đề…'; renderAll();
     let info = await getInfo(key);
@@ -465,7 +465,7 @@
     while (SITE === 'web' && !src.track && session === st.session) {
       st.waitingSubs = true;
       st.info = 'Chưa thấy phụ đề trên trang';
-      st.infoSub = 'Bật phụ đề tiếng Anh hoặc tiếng Việt trên trình phát 1 lần, MDub sẽ tự nhận.';
+      st.infoSub = 'Bật phụ đề tiếng Anh hoặc tiếng Việt trên trình phát 1 lần, M Dub sẽ tự nhận.';
       renderAll();
       await sleep(2000);
       info = await hook('info');
@@ -475,7 +475,7 @@
     for (let k = 0; SITE === 'netflix' && !src.track && k < 22 && session === st.session; k++) {
       st.waitingSubs = true;
       st.info = 'Đang chờ Netflix tải phụ đề…';
-      st.infoSub = 'Nếu phim chưa chạy, bấm phát. MDub tự nhận khi Netflix tải phụ đề.';
+      st.infoSub = 'Nếu phim chưa chạy, bấm phát. M Dub tự nhận khi Netflix tải phụ đề.';
       renderAll();
       await sleep(2000);
       info = await hook('info');
@@ -486,9 +486,9 @@
     if (!src.track) {
       st.waiting = false;
       st.noSubs = SITE === 'netflix'
-        ? 'MDub chưa bắt được phụ đề của phim này. Bấm "Sao chép thông tin lỗi" rồi gửi cho Claude để sửa.'
-        : 'Video này không có phụ đề nên MDub chưa thuyết minh được.';
-      renderAll(); pill(SITE === 'netflix' ? 'MDub: chưa bắt được phụ đề' : 'MDub: video không có phụ đề', true, 5000);
+        ? 'M Dub chưa bắt được phụ đề của phim này. Bấm "Sao chép thông tin lỗi" rồi gửi cho Claude để sửa.'
+        : 'Video này không có phụ đề nên M Dub chưa thuyết minh được.';
+      renderAll(); pill(SITE === 'netflix' ? 'M Dub: chưa bắt được phụ đề' : 'M Dub: video không có phụ đề', true, 5000);
       // vẫn theo dõi: phụ đề xuất hiện thì tự chạy
       const watchLater = async () => {
         if (session !== st.session || !st.noSubs) return;
@@ -530,7 +530,7 @@
     const prevState = st.job && st.job.state;
     st.job = j; st.cues = j.cues; st.error = null;
     if (j.state !== prevState) {
-      if (j.state === 'translating') pill('MDub: đang dịch phụ đề…', true, 0);
+      if (j.state === 'translating') pill('M Dub: đang dịch phụ đề…', true, 0);
       else if (j.state === 'synthesizing' && prevState !== 'synthesizing') pill(`Đang thuyết minh · ${(j.voiceKey || '').split('@')[0]}`);
       else if (j.state === 'ready' && prevState !== 'ready') pill(`Đang thuyết minh · ${(j.voiceKey || '').split('@')[0]}`);
     }
@@ -607,7 +607,7 @@
       const off = t - c.start;
       const buf = st.buffers.get(c.i);
       if (off >= 0 && off < Math.min(0.6, buf.duration - 0.2)) {
-        if (!audio.ctx || audio.ctx.state !== 'running') { ensureCtx(); if (!tick.warned) { tick.warned = true; pill('Bấm vào video 1 lần để MDub phát tiếng', true, 6000); } }
+        if (!audio.ctx || audio.ctx.state !== 'running') { ensureCtx(); if (!tick.warned) { tick.warned = true; pill('Bấm vào video 1 lần để M Dub phát tiếng', true, 6000); } }
         else play(c.i, off);
       }
     }

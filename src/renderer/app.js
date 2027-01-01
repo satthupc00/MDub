@@ -79,9 +79,7 @@
   }
   function openUpdate(u) {
     $('#updTitle').textContent = `Có bản mới v${u.latest}`;
-    const notes = typeof u.notes === 'string' ? u.notes.replace(/<[^>]+>/g, ' ').trim() : '';
-    $('#updBody').textContent = (notes ? notes.slice(0, 600) + '\n\n' : '') + 'Bấm "Cập nhật ngay": MDub tự tải, cài và mở lại. Extension Chrome cũng được cập nhật theo.';
-    $('#updBody').style.whiteSpace = 'pre-line';
+    $('#updBody').textContent = 'Bấm "Cập nhật ngay": M Dub tự tải, cài và mở lại. Extension Chrome cũng được cập nhật theo.';
     $('#upd').classList.add('on');
   }
   async function checkUpdate() {
@@ -95,22 +93,6 @@
   $('#updBtn2').addEventListener('click', checkUpdate);
   $('#updGo').addEventListener('click', () => { $('#updGo').disabled = true; api.installUpdate(); });
 
-  // ---------- what's new ----------
-  $('#wnBtn').addEventListener('click', () => {
-    const w = S.whatsnew;
-    let h = '';
-    if (w) {
-      const d = w.date ? w.date.split('-').reverse().join('/') : '';
-      h += `<div class="small">v${esc(w.version)}${d ? ' · ' + d : ''}</div>`;
-      for (const [k, label] of [['new', 'Mới'], ['improved', 'Cải thiện'], ['fixed', 'Sửa lỗi']]) {
-        if (w[k] && w[k].length) h += `<div class="wn-g" style="margin-top:10px">${label}</div><ul>${w[k].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-      }
-    }
-    if (S.update && S.update.status === 'available') h += `<div class="row2" style="margin-top:12px"><span class="small" style="flex:1">Có bản mới v${esc(S.update.latest)}</span><button class="btn green" id="wnUpd">Cập nhật</button></div>`;
-    $('#wnBody').innerHTML = h || '<div class="small">Chưa có thông tin.</div>';
-    const u = $('#wnUpd'); if (u) u.addEventListener('click', () => { closeModal($('#wn')); openUpdate(S.update); });
-    $('#wn').classList.add('on');
-  });
 
   // ---------- trạng thái chung ----------
   function renderState() {

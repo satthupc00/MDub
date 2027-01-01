@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
-<title>MDub</title>
+<title>M Dub</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <header class="top">
     <div class="brand">
       <img class="brand-icon" src="../../build/icon.png" alt="">
-      <div class="brand-name"><span><span class="m">M</span><span class="a">Dub</span></span><span class="latest hide" id="latest">latest</span></div>
+      <div class="brand-name"><span><span class="m">M</span> <span class="a">Dub</span></span><span class="latest hide" id="latest">latest</span></div>
     </div>
     <div class="spacer"></div>
     <div class="tools">
@@ -44,7 +44,7 @@
       <!-- ĐANG XỬ LÝ -->
       <section class="page on" id="page-jobs">
         <div class="card hide" id="onboard">
-          <h3>Bắt đầu với MDub — 3 bước, làm 1 lần</h3>
+          <h3>Bắt đầu với M Dub — 3 bước, làm 1 lần</h3>
           <div class="onb">
             <div class="ob" id="ob1">
               <div class="ob-h"><span>1</span>Tải giọng đọc</div>
@@ -63,7 +63,7 @@
               <ol class="guide">
                 <li>Bấm <b>Mở trang extension</b> và bật <b>Developer mode</b> (góc phải trên).</li>
                 <li>Bấm <b>Load unpacked</b> rồi chọn thư mục extension (bấm <b>Copy đường dẫn</b> rồi dán vào ô địa chỉ).</li>
-                <li>Mở video có phụ đề trên YouTube hoặc Netflix, bấm nút <b>VI</b>. Trang khác: bấm icon MDub trên Chrome → <b>Bật MDub cho trang này</b>.</li>
+                <li>Mở video có phụ đề trên YouTube hoặc Netflix, bấm nút <b>VI</b>. Trang khác: bấm icon M Dub trên Chrome → <b>Bật M Dub cho trang này</b>.</li>
               </ol>
               <div class="btns"><button class="btn" id="openChromeBtn">Mở trang extension</button><button class="btn" id="copyExtBtn">Copy đường dẫn</button><button class="btn" id="openExtBtn">Mở thư mục</button></div>
             </div>
@@ -95,7 +95,7 @@
 
         <div class="empty" id="jobEmpty">
           <h2>Chưa có video nào đang xử lý</h2>
-          <div>Mở video có phụ đề trên YouTube, Netflix hoặc trang đã bật MDub, rồi bấm nút <b style="color:var(--red)">VI</b> trên video.</div>
+          <div>Mở video có phụ đề trên YouTube, Netflix hoặc trang đã bật M Dub, rồi bấm nút <b style="color:var(--red)">VI</b> trên video.</div>
           <div class="btns" style="justify-content:center"><span><kbd>Alt</kbd> + <kbd>M</kbd> bật/tắt thuyết minh</span></div>
         </div>
       </section>
@@ -162,7 +162,6 @@
             <div style="height:1px;background:var(--line)"></div>
             <div class="row2">
               <span style="flex:1">Phiên bản <b id="ver" style="font-variant-numeric:tabular-nums"></b> <span id="verState"></span></span>
-              <button class="btn" id="wnBtn" title="Xem thay đổi của bản này"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 17v4M17 19h4"/></svg>What's new</button>
               <button class="btn red" id="updBtn2">Kiểm tra cập nhật</button>
             </div>
           </section>
@@ -176,13 +175,6 @@
     <span class="spacer"></span>
     <span class="credit">Created by Mondiro</span>
   </footer>
-</div>
-
-<div class="modal" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
-  <div class="dlg">
-    <div class="dlg-h"><h3 id="wnTitle">What's new</h3><button class="ibtn" data-close aria-label="Đóng" title="Đóng (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-    <div id="wnBody"></div>
-  </div>
 </div>
 
 <div class="modal" id="upd" role="dialog" aria-modal="true" aria-labelledby="updTitle">

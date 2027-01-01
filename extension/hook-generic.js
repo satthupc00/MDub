@@ -1,4 +1,4 @@
-// Chạy trong trang web người dùng đã bật MDub (MAIN world):
+// Chạy trong trang web người dùng đã bật M Dub (MAIN world):
 // bắt các file phụ đề (WebVTT, SRT, TTML) mà trình phát tải về, và đọc phụ đề <track> của thẻ video.
 (() => {
   if (window.__mdubHookWeb) return;

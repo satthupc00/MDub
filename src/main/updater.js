@@ -15,7 +15,7 @@ class Updater {
     autoUpdater.autoDownload = false;
     autoUpdater.autoInstallOnAppQuit = true;
     autoUpdater.on('checking-for-update', () => this.set({ status: 'checking' }));
-    autoUpdater.on('update-available', (i) => this.set({ status: 'available', latest: i.version, notes: i.releaseNotes || '' }));
+    autoUpdater.on('update-available', (i) => this.set({ status: 'available', latest: i.version }));
     autoUpdater.on('update-not-available', () => this.set({ status: 'latest' }));
     autoUpdater.on('download-progress', (p) => this.set({ status: 'downloading', percent: Math.round(p.percent) }));
     autoUpdater.on('update-downloaded', (i) => this.set({ status: 'downloaded', latest: i.version }));

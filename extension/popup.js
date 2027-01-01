@@ -35,26 +35,26 @@ function render() {
   here.classList.remove('hide');
   const site = sites.find((s) => s.host === host);
   if (!host) {
-    here.append(el('div', { class: 'm', text: 'Mở một trang có video để dùng MDub.' }));
+    here.append(el('div', { class: 'm', text: 'Mở một trang có video để dùng M Dub.' }));
   } else if (builtin.includes(host)) {
     const name = host.includes('netflix') ? 'netflix.com' : 'youtube.com';
-    here.append(el('div', { class: 'm', text: `${name} có sẵn trong MDub. Mở video và bấm nút VI.` }));
+    here.append(el('div', { class: 'm', text: `${name} có sẵn trong M Dub. Mở video và bấm nút VI.` }));
     here.append(diagBox());
   } else if (site) {
-    const sw = el('input', { type: 'checkbox', class: 'sw', 'aria-label': 'Bật MDub cho ' + host, title: 'Bật/tắt MDub cho trang này' });
+    const sw = el('input', { type: 'checkbox', class: 'sw', 'aria-label': 'Bật M Dub cho ' + host, title: 'Bật/tắt M Dub cho trang này' });
     sw.checked = !!site.enabled;
     sw.addEventListener('change', async () => {
       if (sw.checked && !(await chrome.permissions.request({ origins: [`https://${host}/*`, `http://${host}/*`] }))) { sw.checked = false; return; }
       const r = await send({ type: 'site', action: sw.checked ? 'enable' : 'disable', host, tabId: tab.id });
       if (r.ok) { sites = r.data.sites; render(); }
     });
-    here.append(el('div', { class: 'row', style: 'justify-content:space-between' }, [el('span', {}, [document.createTextNode('MDub trên '), el('b', { text: host })]), sw]));
+    here.append(el('div', { class: 'row', style: 'justify-content:space-between' }, [el('span', {}, [document.createTextNode('M Dub trên '), el('b', { text: host })]), sw]));
     if (site.enabled) here.append(diagBox());
   } else {
     here.append(
-      el('div', { class: 'card' }, [el('b', { text: host }), el('div', { class: 'm', text: 'Trang này chưa bật MDub. Sau khi bật, MDub tự tìm video và phụ đề có sẵn trên trang.' })]),
+      el('div', { class: 'card' }, [el('b', { text: host }), el('div', { class: 'm', text: 'Trang này chưa bật M Dub. Sau khi bật, M Dub tự tìm video và phụ đề có sẵn trên trang.' })]),
       el('button', {
-        class: 'red', text: 'Bật MDub cho trang này',
+        class: 'red', text: 'Bật M Dub cho trang này',
         onclick: async (e) => {
           e.target.disabled = true;
           // Chrome hỏi quyền đọc trang (phải gọi ngay khi bấm)
@@ -71,7 +71,7 @@ function render() {
   renderSites();
 }
 
-// ---------- Kiểm tra MDub có chạy trên trang hiện tại không ----------
+// ---------- Kiểm tra M Dub có chạy trên trang hiện tại không ----------
 const originsOf = (h) => [`https://${h}/*`, `http://${h}/*`];
 async function collectDiag() {
   const out = { ext: chrome.runtime.getManifest().version, host, path: '', permission: null, page: null, hook: null, err: null };
@@ -100,12 +100,12 @@ async function collectDiag() {
 }
 
 function diagBox() {
-  const box = el('div', { class: 'card' }, [el('div', { class: 'm', text: 'Đang kiểm tra MDub trên trang này…' })]);
+  const box = el('div', { class: 'card' }, [el('div', { class: 'm', text: 'Đang kiểm tra M Dub trên trang này…' })]);
   collectDiag().then((d) => {
     lastDiag = d;
     const running = d.page && d.page.loaded;
     const rows = [];
-    rows.push(el('div', { class: 'row' }, [el('i', { class: 'dot ' + (running ? 'on' : 'err') }), el('span', { text: running ? 'MDub đang chạy trên trang này' : 'MDub chưa chạy trên trang này' })]));
+    rows.push(el('div', { class: 'row' }, [el('i', { class: 'dot ' + (running ? 'on' : 'err') }), el('span', { text: running ? 'M Dub đang chạy trên trang này' : 'M Dub chưa chạy trên trang này' })]));
     if (running && d.page.d) {
       const pd = d.page.d;
       const msg = !pd.key ? 'Chưa mở video (mở một phim để xem).'
@@ -113,7 +113,7 @@ function diagBox() {
           : pd.noSubs || pd.error || pd.info || (pd.job ? `Trạng thái: ${pd.job}` : '');
       if (msg) rows.push(el('div', { class: 'm', text: msg }));
     } else if (!running) {
-      rows.push(el('div', { class: 'm', text: 'Có thể Chrome chưa cho MDub quyền đọc trang này, hoặc trang mở trước khi MDub cập nhật.' }));
+      rows.push(el('div', { class: 'm', text: 'Có thể Chrome chưa cho M Dub quyền đọc trang này, hoặc trang mở trước khi M Dub cập nhật.' }));
       rows.push(el('button', {
         class: 'red', text: 'Cấp quyền & tải lại trang',
         onclick: async () => {
@@ -125,7 +125,7 @@ function diagBox() {
     rows.push(el('button', {
       text: 'Sao chép thông tin lỗi',
       onclick: async (e) => {
-        const text = 'MDub chẩn đoán:\n' + JSON.stringify(lastDiag, null, 1);
+        const text = 'M Dub chẩn đoán:\n' + JSON.stringify(lastDiag, null, 1);
         try { await navigator.clipboard.writeText(text); e.target.textContent = 'Đã sao chép ✓'; } catch { e.target.textContent = 'Không sao chép được'; }
       },
     }));
@@ -143,15 +143,15 @@ let lastDiag = null;
   const r = await send({ type: 'status' });
   if (!r.ok) {
     $('#dot').className = 'dot err';
-    $('#st').textContent = 'Chưa kết nối app MDub';
-    $('#info').textContent = 'Mở app MDub trên máy tính rồi thử lại.';
+    $('#st').textContent = 'Chưa kết nối app M Dub';
+    $('#info').textContent = 'Mở app M Dub trên máy tính rồi thử lại.';
     $('#show').disabled = true;
     return;
   }
   const st = r.data;
   $('#dot').className = 'dot on';
-  $('#st').textContent = 'Đã kết nối app MDub v' + st.version;
-  $('#info').textContent = !st.ready ? 'Chưa tải giọng đọc — mở app MDub để tải.' : !st.hasApiKey ? 'Chưa nhập API key Claude (cần khi dịch từ tiếng Anh).' : '';
+  $('#st').textContent = 'Đã kết nối app M Dub v' + st.version;
+  $('#info').textContent = !st.ready ? 'Chưa tải giọng đọc — mở app M Dub để tải.' : !st.hasApiKey ? 'Chưa nhập API key Claude (cần khi dịch từ tiếng Anh).' : '';
   $('#info').classList.toggle('hide', !$('#info').textContent);
   showUpdate(st.update);
 })();
